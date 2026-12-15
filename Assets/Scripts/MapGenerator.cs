@@ -1,0 +1,191 @@
+
+using UnityEngine;
+using System;
+
+public class MapGenerator : MonoBehaviour
+{
+    [Header("Map References")]
+    public TextAsset mapFile;
+    public GridMap gridMap;
+    public GameObject tilePrefab;
+    public Transform generatedFloor;
+
+    [Header("Floor Settings")]
+    public float tileThickness = 0.02f;
+    public bool showFloor = true;
+
+    [ContextMenu("Generate Map")]
+    public void GenerateMap()
+    {
+        if (mapFile == null || gridMap == null ||
+            tilePrefab == null || generatedFloor == null)
+        {
+            Debug.LogError("Missing map references!");
+            return;
+        }
+
+        string[] lines = mapFile.text.Split(
+            new[] { '\r', '\n' },
+            StringSplitOptions.RemoveEmptyEntries
+        );
+
+        int rows = lines.Length;
+
+        if (rows != gridMap.rows)
+        {
+            Debug.LogError("Invalid map row count!");
+            return;
+        }
+
+        int[,] values = new int[rows, gridMap.columns];
+
+        // Validate TXT before generating.
+        for (int r = 0; r < rows; r++)
+        {
+            string[] tokens = lines[r].Split(
+                new[] { ' ', '\t' },
+                StringSplitOptions.RemoveEmptyEntries
+            );
+
+            if (tokens.Length != gridMap.columns)
+            {
+                Debug.LogError("Invalid columns at row " + r);
+                return;
+            }
+
+            for (int x = 0; x < tokens.Length; x++)
+            {
+                if (!int.TryParse(tokens[x], out int value)
+                    || value < 0)
+                {
+                    Debug.LogError("Invalid cell value!");
+                    return;
+                }
+
+                values[r, x] = value;
+            }
+        }
+
+        ClearMap();
+
+        int tileCount = 0;
+        int targetCount = 0;
+
+        for (int r = 0; r < rows; r++)
+        {
+            // TXT starts from the largest Z.
+            int z = rows - 1 - r;
+
+            for (int x = 0; x < gridMap.columns; x++)
+            {
+                int value = values[r, x];
+
+                if (value == 0)
+                    continue;
+
+                Vector3 center =
+                    gridMap.GetCellCenter(x, z);
+
+                Vector3 position = center -
+                    gridMap.transform.up *
+                    (tileThickness / 2f);
+
+                GameObject tile = Instantiate(
+                    tilePrefab,
+                    position,
+                    gridMap.transform.rotation,
+                    generatedFloor
+                );
+
+                tile.name = $"Tile_{x}_{z}";
+
+                tile.transform.localScale = new Vector3(
+                    gridMap.cellSize,
+                    tileThickness,
+                    gridMap.cellSize
+                );
+
+                foreach (Renderer renderer in
+                    tile.GetComponentsInChildren<Renderer>())
+                {
+                    renderer.enabled = showFloor;
+                }
+
+                tileCount++;
+
+                if (value > 1)
+                {
+                    GameObject target = new GameObject(
+                        "Target_" + value
+                    );
+
+                    target.transform.SetParent(
+                        generatedFloor
+                    );
+
+                    target.transform.position = center;
+                    target.transform.rotation =
+                        gridMap.transform.rotation;
+
+                    targetCount++;
+                }
+            }
+        }
+
+        Debug.Log(
+            "MAP GENERATED SUCCESSFULLY\n" +
+            "Tiles: " + tileCount + "\n" +
+            "Targets: " + targetCount
+        );
+    }
+
+    [ContextMenu("Clear Map")]
+    public void ClearMap()
+    {
+        if (generatedFloor == null)
+            return;
+
+        for (int i = generatedFloor.childCount - 1;
+             i >= 0; i--)
+        {
+            GameObject child =
+                generatedFloor.GetChild(i).gameObject;
+
+            if (Application.isPlaying)
+            {
+                child.SetActive(false);
+                Destroy(child);
+            }
+            else
+            {
+                DestroyImmediate(child);
+            }
+        }
+    }
+
+    [ContextMenu("Hide Floor")]
+    public void HideFloor()
+    {
+        showFloor = false;
+        SetFloorVisibility(false);
+    }
+
+    [ContextMenu("Show Floor")]
+    public void ShowFloor()
+    {
+        showFloor = true;
+        SetFloorVisibility(true);
+    }
+
+    private void SetFloorVisibility(bool visible)
+    {
+        if (generatedFloor == null)
+            return;
+
+        foreach (Renderer renderer in
+            generatedFloor.GetComponentsInChildren<Renderer>())
+        {
+            renderer.enabled = visible;
+        }
+    }
+}
