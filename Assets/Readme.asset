@@ -16,21 +16,13 @@ MonoBehaviour:
   darkStyle: {fileID: 7433441132597879392, guid: 1f902e57f049a7f47986618de93f5ee1, type: 3}
   lightStyle: {fileID: 7433441132597879392, guid: 69e7ab73923f93149821ac3a88b84856, type: 3}
   icon: {fileID: 2800000, guid: 727a75301c3d24613a3ebcec4a24c2c8, type: 3}
-  title: URP Empty Template
+  title: Museum AR Navigation
   sections:
-  - heading: Welcome to the Universal Render Pipeline
-    text: This template includes the settings and assets you need to start creating with the Universal Render Pipeline.
+  - heading: Android AR demo
+    text: Open Museum_Mobile_AR and use Museum AR > Build Test APK. See README.md at the project root for installation, calibration and the device checklist.
     linkText: 
     url:
-  - heading: URP Documentation
-    text:
-    linkText: Read more about URP
-    url: https://docs.unity3d.com/6000.6/Documentation/Manual/urp/urp-introduction.html
-  - heading: Forums
-    text:
-    linkText: Get answers and support
-    url: https://discussions.unity.com/tags/c/graphics/render-pipelines/136/none/universal-render-pipeline
-  - heading: Report bugs
-    text:
-    linkText: Submit a report
-    url: https://unity.com/releases/editor/qa#bug-reporting
+  - heading: Device requirements
+    text: Use an ARCore-supported Android device with the camera permission enabled.
+    linkText: ARCore supported devices
+    url: https://developers.google.com/ar/devices

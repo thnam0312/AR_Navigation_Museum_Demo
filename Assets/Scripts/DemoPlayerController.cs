@@ -1,3 +1,4 @@
+// Provides keyboard movement and mouse look for the desktop museum demo
 
 using UnityEngine;
 using UnityEngine.AI;
@@ -12,6 +13,7 @@ public class DemoPlayerController : MonoBehaviour
 
     private float pitch;
 
+    // Initialize the pitch from the camera's current tilt
     private void Start()
     {
         pitch = Mathf.DeltaAngle(
@@ -19,12 +21,14 @@ public class DemoPlayerController : MonoBehaviour
         );
     }
 
+    // Process movement and camera input each frame
     private void Update()
     {
         HandleMovement();
         HandleRotation();
     }
 
+    // Move the player across the NavMesh with WASD
     private void HandleMovement()
     {
         if (Keyboard.current == null)
@@ -64,6 +68,7 @@ public class DemoPlayerController : MonoBehaviour
                 0.1f,
                 NavMesh.AllAreas))
             {
+                // Check for a NavMesh boundary between the sampled positions
                 if (!NavMesh.Raycast(
                     startHit.position,
                     endHit.position,
@@ -77,6 +82,7 @@ public class DemoPlayerController : MonoBehaviour
         }
     }
 
+    // Turn the player and tilt the camera during a right mouse drag
     private void HandleRotation()
     {
         if (Mouse.current == null ||

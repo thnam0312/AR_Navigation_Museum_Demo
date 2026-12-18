@@ -1,3 +1,5 @@
+// Presents available exhibit destinations and connects navigation controls to the route manager
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -17,6 +19,7 @@ public class NavigationUI : MonoBehaviour
     private List<Transform> targets =
         new List<Transform>();
 
+    // Load destinations and wire the navigation buttons
     private void Start()
     {
         LoadDestinations();
@@ -30,6 +33,7 @@ public class NavigationUI : MonoBehaviour
         );
     }
 
+    // Populate the dropdown with exhibit destinations
     public void LoadDestinations()
     {
         targets.Clear();
@@ -45,7 +49,7 @@ public class NavigationUI : MonoBehaviour
             }
         }
 
-        // Sap xep ID tang dan
+        // Sort target IDs numerically so the dropdown order stays consistent
         targets.Sort((a, b) =>
         {
             int idA = int.Parse(
@@ -59,7 +63,6 @@ public class NavigationUI : MonoBehaviour
             return idA.CompareTo(idB);
         });
 
-        // Hien thi ten hien vat
         foreach (Transform target in targets)
         {
             string id = target.name.Replace("Target_", "");
@@ -93,6 +96,7 @@ public class NavigationUI : MonoBehaviour
         Debug.Log("Loaded targets: " + targets.Count);
     }
 
+    // Start navigation to the selected exhibit
     public void StartNavigation()
     {
         int index = destinationDropdown.value;
@@ -103,6 +107,7 @@ public class NavigationUI : MonoBehaviour
         navigationManager.NavigateTo(targets[index]);
     }
 
+    // Cancel the active navigation route
     public void StopNavigation()
     {
         navigationManager.StopNavigation();

@@ -10,3 +10,5 @@ EditorBuildSettings:
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 374253494cf25424daa5806ccc6e6e3d, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5ec153ea63e110449b8c75019a4967bc, type: 2}

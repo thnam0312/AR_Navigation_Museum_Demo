@@ -1,3 +1,4 @@
+// Handles pointer controls for rotating and zooming the artifact model
 
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,6 +15,7 @@ public class ArtifactInteraction : MonoBehaviour,
     public float minDistance = 0.5f;
     public float maxDistance = 2.5f;
 
+    // Rotate the artifact model in response to a drag
     public void OnDrag(PointerEventData eventData)
     {
         if (modelPivot == null)
@@ -38,6 +40,7 @@ public class ArtifactInteraction : MonoBehaviour,
         );
     }
 
+    // Zoom the artifact camera within its allowed range
     public void OnScroll(PointerEventData eventData)
     {
         if (artifactCamera == null)

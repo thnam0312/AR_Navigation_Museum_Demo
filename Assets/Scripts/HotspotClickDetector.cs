@@ -1,3 +1,4 @@
+// Detects mouse clicks on artifact hotspots in the desktop demo
 
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,7 @@ public class HotspotClickDetector : MonoBehaviour
 
     public float clickDistance = 100f;
 
+    // Raycast into the scene for clicks outside the UI while the viewer is closed
     void Update()
     {
         if (artifactPanel.activeSelf)

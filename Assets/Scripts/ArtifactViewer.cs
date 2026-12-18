@@ -1,3 +1,4 @@
+// Fits artifact models to a consistent size and centers them in the viewer
 
 using UnityEngine;
 
@@ -6,6 +7,7 @@ public class ArtifactViewer : MonoBehaviour
     public Transform modelPivot;
     public float targetSize = 0.6f;
 
+    // Scale and center the loaded model around the viewer pivot
     [ContextMenu("Fit Model")]
     public void FitModel()
     {
@@ -46,7 +48,7 @@ public class ArtifactViewer : MonoBehaviour
 
         model.localScale *= scale;
 
-        // Tinh lai tam sau khi tang kich thuoc
+        // Recalculate bounds after scaling to find the model's current world-space center
         bounds = renderers[0].bounds;
 
         foreach (Renderer r in renderers)
@@ -54,7 +56,6 @@ public class ArtifactViewer : MonoBehaviour
             bounds.Encapsulate(r.bounds);
         }
 
-        // Dua tam mo hinh ve Model_Pivot
         model.position +=
             modelPivot.position - bounds.center;
     }

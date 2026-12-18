@@ -1,3 +1,4 @@
+// Calculates and refreshes NavMesh routes and controls their arrow guidance
 
 using UnityEngine;
 using UnityEngine.AI;
@@ -19,6 +20,7 @@ public class NavigationManager : MonoBehaviour
     private bool isNavigating;
     private float timer;
 
+    // Recalculate the active route at the configured interval
     private void Update()
     {
         if (!isNavigating)
@@ -33,23 +35,32 @@ public class NavigationManager : MonoBehaviour
         }
     }
 
+    // Begin routing to the current destination
     [ContextMenu("Start Navigation")]
     public void StartNavigation()
     {
+        if (!isActiveAndEnabled)
+            return;
+
         isNavigating = true;
         timer = 0f;
         CalculatePath();
     }
 
+    // Select a destination and start navigation
     public void NavigateTo(Transform target)
     {
         destination = target;
         StartNavigation();
     }
 
+    // Find a complete route and update guidance based on the remaining distance
     [ContextMenu("Calculate Path")]
     public void CalculatePath()
     {
+        if (!isActiveAndEnabled)
+            return;
+
         if (player == null ||
             destination == null ||
             arrowRenderer == null)
@@ -60,6 +71,7 @@ public class NavigationManager : MonoBehaviour
             return;
         }
 
+        // Use the map floor height when sampling the player's position on the NavMesh
         Vector3 startPosition = player.position;
         startPosition.y = floorY;
 
@@ -126,6 +138,7 @@ public class NavigationManager : MonoBehaviour
         );
     }
 
+    // Stop route updates and clear the arrows
     [ContextMenu("Stop Navigation")]
     public void StopNavigation()
     {

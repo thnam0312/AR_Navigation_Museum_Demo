@@ -1,3 +1,4 @@
+// Adds Unity Editor tools for painting, previewing, and exporting the navigation grid
 
 using UnityEngine;
 using UnityEditor;
@@ -8,6 +9,7 @@ public class GridMapEditor : Editor
     private int paintValue = 1;
     private bool paintMode = false;
 
+    // Draw the grid setup, painting, and export controls in the Inspector
     public override void OnInspectorGUI()
     {
         DrawDefaultInspector();
@@ -69,6 +71,7 @@ public class GridMapEditor : Editor
         SceneView.RepaintAll();
     }
 
+    // Draw the grid overlay and handle cell painting in the Scene view
     private void OnSceneGUI()
     {
         GridMap map = (GridMap)target;
@@ -83,6 +86,7 @@ public class GridMapEditor : Editor
                 Vector3 center =
                     map.GetCellCenter(x, z);
 
+                // Lift the overlay slightly above the map to avoid depth conflicts
                 center += map.transform.up * 0.015f;
 
                 float half = map.cellSize / 2f;
@@ -142,6 +146,7 @@ public class GridMapEditor : Editor
                 e.mousePosition
             );
 
+            // Project the mouse ray onto the grid plane to locate the painted cell
             Plane plane = new Plane(
                 map.transform.up,
                 map.transform.TransformPoint(map.origin)

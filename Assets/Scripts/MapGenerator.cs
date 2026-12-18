@@ -1,3 +1,4 @@
+// Builds walkable floor tiles and artifact targets from a text map
 
 using UnityEngine;
 using System;
@@ -14,6 +15,7 @@ public class MapGenerator : MonoBehaviour
     public float tileThickness = 0.02f;
     public bool showFloor = true;
 
+    // Generate the walkable floor and navigation targets from the map file
     [ContextMenu("Generate Map")]
     public void GenerateMap()
     {
@@ -39,7 +41,7 @@ public class MapGenerator : MonoBehaviour
 
         int[,] values = new int[rows, gridMap.columns];
 
-        // Validate TXT before generating.
+        // Validate all cells before replacing the existing floor
         for (int r = 0; r < rows; r++)
         {
             string[] tokens = lines[r].Split(
@@ -73,7 +75,7 @@ public class MapGenerator : MonoBehaviour
 
         for (int r = 0; r < rows; r++)
         {
-            // TXT starts from the largest Z.
+            // The first text row corresponds to the highest Z coordinate
             int z = rows - 1 - r;
 
             for (int x = 0; x < gridMap.columns; x++)
@@ -86,6 +88,7 @@ public class MapGenerator : MonoBehaviour
                 Vector3 center =
                     gridMap.GetCellCenter(x, z);
 
+                // Lower each tile so its top surface stays at the grid height
                 Vector3 position = center -
                     gridMap.transform.up *
                     (tileThickness / 2f);
@@ -139,6 +142,7 @@ public class MapGenerator : MonoBehaviour
         );
     }
 
+    // Remove all generated tiles and targets
     [ContextMenu("Clear Map")]
     public void ClearMap()
     {
@@ -153,6 +157,7 @@ public class MapGenerator : MonoBehaviour
 
             if (Application.isPlaying)
             {
+                // Deactivate the child while Unity defers its destruction
                 child.SetActive(false);
                 Destroy(child);
             }
@@ -163,6 +168,7 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
+    // Hide the generated floor surfaces
     [ContextMenu("Hide Floor")]
     public void HideFloor()
     {
@@ -170,6 +176,7 @@ public class MapGenerator : MonoBehaviour
         SetFloorVisibility(false);
     }
 
+    // Show the generated floor surfaces
     [ContextMenu("Show Floor")]
     public void ShowFloor()
     {
@@ -177,6 +184,7 @@ public class MapGenerator : MonoBehaviour
         SetFloorVisibility(true);
     }
 
+    // Apply visibility to the generated floor renderers
     private void SetFloorVisibility(bool visible)
     {
         if (generatedFloor == null)

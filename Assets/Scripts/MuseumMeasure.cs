@@ -1,8 +1,10 @@
+// Measures the museum model using its combined renderer bounds
 
 using UnityEngine;
 
 public class MuseumMeasure : MonoBehaviour
 {
+    // Log the museum model's world-space dimensions and bounds
     [ContextMenu("Measure Museum")]
     public void MeasureMuseum()
     {

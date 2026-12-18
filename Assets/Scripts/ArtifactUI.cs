@@ -1,3 +1,4 @@
+// Manages artifact details, model display, and the transition between browsing and navigation
 
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,12 +36,14 @@ public class ArtifactUI : MonoBehaviour
 
     private GameObject currentModel;
 
+    // Wire the close button and initialize the viewer in its closed state
     void Start()
     {
         closeButton.onClick.AddListener(CloseArtifact);
         CloseArtifact();
     }
 
+    // Load an artifact and show its model and details
     public void OpenArtifact(int id)
     {
         ArtifactInfo info = System.Array.Find(
@@ -78,6 +81,7 @@ public class ArtifactUI : MonoBehaviour
             playerController.enabled = false;
     }
 
+    // Close the viewer and restore navigation controls
     public void CloseArtifact()
     {
         ClearModel();
@@ -91,10 +95,12 @@ public class ArtifactUI : MonoBehaviour
             playerController.enabled = true;
     }
 
+    // Remove the current artifact model from the viewer
     private void ClearModel()
     {
         if (currentModel != null)
         {
+            // Detach the model before deferred destruction so fitting can find the next model
             currentModel.transform.SetParent(null);
             currentModel.SetActive(false);
             Destroy(currentModel);
@@ -102,6 +108,7 @@ public class ArtifactUI : MonoBehaviour
         }
     }
 
+    // Open artifact 303 in Play Mode for testing
     [ContextMenu("Test Open 303")]
     public void TestOpen303()
     {

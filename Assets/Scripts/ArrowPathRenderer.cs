@@ -1,3 +1,4 @@
+// Displays and animates directional arrows along the active navigation route
 
 using UnityEngine;
 using System.Collections.Generic;
@@ -22,6 +23,7 @@ public class ArrowPathRenderer : MonoBehaviour
     private List<GameObject> arrows =
         new List<GameObject>();
 
+    // Set the route and refresh its arrows
     public void DrawPath(Vector3[] corners)
     {
         pathCorners = corners;
@@ -43,6 +45,7 @@ public class ArrowPathRenderer : MonoBehaviour
         UpdateArrows();
     }
 
+    // Advance the arrows along the route each frame
     private void Update()
     {
         if (pathCorners == null ||
@@ -57,6 +60,7 @@ public class ArrowPathRenderer : MonoBehaviour
         UpdateArrows();
     }
 
+    // Position and orient pooled arrows along the route
     private void UpdateArrows()
     {
         float step = Mathf.Max(spacing, 0.01f);
@@ -91,6 +95,7 @@ public class ArrowPathRenderer : MonoBehaviour
             current.transform.position =
                 position + Vector3.up * heightOffset;
 
+            // Keep the arrows level where the route changes height
             direction.y = 0f;
 
             if (direction.sqrMagnitude > 0.0001f)
@@ -108,6 +113,7 @@ public class ArrowPathRenderer : MonoBehaviour
         }
     }
 
+    // Locate a point and its direction along the route
     private void GetPointOnPath(
         float distance,
         out Vector3 position,
@@ -145,6 +151,7 @@ public class ArrowPathRenderer : MonoBehaviour
         ).normalized;
     }
 
+    // Remove the arrows and reset the route
     public void ClearArrows()
     {
         pathCorners = null;
